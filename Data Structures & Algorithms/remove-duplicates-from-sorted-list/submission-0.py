@@ -4,15 +4,21 @@
 #         self.val = val
 #         self.next = next
 
+
 class Solution:
     def deleteDuplicates(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        dummy=ListNode(0,head)
-        curr=dummy
-        seen=set()
-        while curr.next:
-            if curr.next.val not in seen:
-                seen.add(curr.next.val)
-                curr=curr.next
+        seen = set()
+        dummy = ListNode(0, head)
+        prev = dummy
+        cur = head
+
+        while cur:
+            if cur.val not in seen:
+                seen.add(cur.val)
+                prev = cur
+                cur = cur.next
             else:
-                curr.next=curr.next.next
+                prev.next = cur.next
+                cur = cur.next
+
         return dummy.next
